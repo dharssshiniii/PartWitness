@@ -65,6 +65,13 @@ Quanquan C. Liu, Yiduo Ke, Samir Khuller (2023) · [Index record](https://openal
 
 Auction algorithms address parallel matching. Compare solution cardinality separately from running time. Approximate fills alone would not prove unavoidable shortage.
 
+## Foundational work outside the date window
+
+- P. Hall (1935), [On Representatives of Subsets](https://doi.org/10.1112/jlms/s1-10.37.26). Distinct representatives exist exactly when every subfamily has enough candidates. Here a job is a set of compatible physical units. The displayed deficit is a witness of failure of this condition. The theorem establishes feasibility, leaving replenishment policy to the planner.
+- J. Hopcroft and R. Karp (1973), [An n^5/2 Algorithm for Maximum Matchings in Bipartite Graphs](https://doi.org/10.1137/0202019). Phased augmentation is a scalable alternative. Our single-path recursion is simpler and slower asymptotically. Neither objective encodes urgency.
+
+Search log supplement, 18 December 2026: Hall 1935 on representatives of subsets DOI, Hopcroft Karp 1973 algorithm maximum matchings DOI.
+
 ## Implementation comparison
 
 Product pages are undated unless stated, accessed or screened via indexed descriptions on the review date. A gap means the cited evidence does not establish a capability. It does not mean the product lacks it.
@@ -205,4 +212,5 @@ December 2021–December 2026 target plus foundations. Screen for allocation, ex
 - What's under the hood: Investigating Automatic Metrics on Meeting Summarization — <https://arxiv.org/abs/2404.11124>
 - RMAG-2026-07-0034_RS_Mag-Revised — <https://arxiv.org/pdf/2609.08020#page=8>
 - A Training-Free Mixture-of-Agents Framework for Multi-Document Summarization using LLMs and Knowledge Graphs — <https://arxiv.org/pdf/2606.03867#page=25>
+
 
