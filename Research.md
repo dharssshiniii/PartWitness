@@ -1,3 +1,89 @@
+# PartWitness · evidence review and novelty audit
+
+18 December 2026. Structured abstract review, not a systematic full-text review. Search window 1 December 2021 through 18 December 2026. Earlier foundations and undated products are considered separately.
+
+## Reproduction
+
+OpenAlex /works, search each literal query below with filter from_publication_date:2021-12-01,to_publication_date:2026-12-18 and per_page=25, default relevance. Retain DOI records with abstracts addressing the task, operational assumptions or evaluation. Exclude unrelated domains without a transferable method, redundant records and missing abstracts. Dates follow OpenAlex, which may index online-first versions. Preprints and repository records are not assumed peer reviewed. All limitations and proposed tests are reviewer interpretations except where explicitly attributed to authors.
+
+['aircraft spare parts inventory pooling','inventory allocation product substitution stockout','bipartite matching augmenting paths maximum matching','dialogue contradiction detection consistency','action item detection meeting summarization','factual consistency dialogue summarization','maintenance work orders text classification']
+
+## Selected publications
+
+### [On the Integration of Additive Manufacturing for Aircraft Spare Parts Inventory Control](https://doi.org/10.21203/rs.3.rs-2113133/v1)
+Youssef Abidar, Amin Chaabane (2022) · [Index record](https://openalex.org/W4308102019)
+
+Additive manufacturing changes how aircraft spares can be supplied. The allocation guidelines concern procurement. Here stock is fixed and an extra unit may be impossible to manufacture.
+
+### [Classifying MRP Strategy of Aircraft Spare Parts Using Supervised Machine Learning](https://doi.org/10.1016/j.procs.2024.03.029)
+Nafiurridha, Achmad Choiruddin (2024) · [Index record](https://openalex.org/W4396220541)
+
+Supervised classification assigns MRP strategies to parts. A planning class cannot authorize a substitution. Keep eligibility as an explicit human input.
+
+### [Research on Civil Aircraft Spare Parts Pooling Evolutionary Game based on Supervision and Incentive Mechanism](https://doi.org/10.4108/eai.2-6-2023.2334670)
+Yicong Qin, Rui Wang, Mingyu Zhao, Tongtong Zhou, Z. Zhang (2023) · [Index record](https://openalex.org/W4385895757)
+
+An evolutionary game models incentives for pooling. A shared pool is an assumption in this app. Cross-operator permissions could shrink the feasible set.
+
+### [Stable Spare Parts Pooling for Military Systems](https://doi.org/10.1002/nav.70112)
+Loe Schlicher, Marco Slikker, Willem L. van Jaarsveld (2026) · [Index record](https://openalex.org/W4289283417)
+
+Cooperative games and Markov decisions examine stability under sharing policies. A maximum fill today can consume tomorrow’s reserve. Add protected inventory before operational use.
+
+### [Spare parts management in the aviation maintenance industry: A Literature Review](https://doi.org/10.1016/j.procs.2026.02.332)
+Margarida Brito, Duarte Dinis, Ana Letícia Farias Barroso (2026) · [Index record](https://openalex.org/W7140082700)
+
+A review maps maintenance and spare-demand planning. Authors identify scope to relate maintenance demand to inventory. Our job list supplies that link manually for one instant.
+
+### [Optimal Inventory Allocation for Indifferent Goods Under Dynamic Substitution](https://doi.org/10.1287/opre.2025.2228)
+Ziyan Zhou, Tong Wang, Jingwei Zhang (2026) · [Index record](https://openalex.org/W7151345132)
+
+Allocation under dynamic substitution exploits symmetry among interchangeable products. Asymmetric eligibility is central here. The snapshot objective ignores future arrivals.
+
+### [Omni-channel inventory management of perishable products under transshipment and substitution](https://doi.org/10.1016/j.ijpe.2023.109089)
+Lena Silbermayr, Martin Waitz (2023) · [Index record](https://openalex.org/W4388209081)
+
+Two-location modeling relates transshipment to substitutions. Our alternative codes have no location or lead time. A unit elsewhere could make a displayed repair infeasible.
+
+### [Demand Estimation with Unobserved Stockout Substitution: Exact Likelihood Maximization](https://doi.org/10.48550/arxiv.2610.34547)
+Chenhao Wang, Hansheng Jiang, Ningyuan Chen (2026) · [Index record](https://openalex.org/W7223924236)
+
+Likelihood estimation infers demand when stockouts are hidden. Our proof assumes complete observed demand. Lost requests would invalidate its operational interpretation.
+
+### [A Faster Combinatorial Algorithm for Maximum Bipartite Matching](https://doi.org/10.1137/1.9781611977912.79)
+Julia Chuzhoy, Sanjeev Khanna (2024) · [Index record](https://openalex.org/W4390575960)
+
+Combinatorial maximum matching improves asymptotic performance. Our short augmenting searches target inspectability at 40 jobs. Benchmark a faster solver before raising limits.
+
+### [A Bidirectional GPU Algorithm for Computing Maximum Matchings in Bipartite Graphs](https://doi.org/10.1109/ipdps64566.2025.00034)
+Anju Mongandampulath Akathoott, Martin Burtscher (2025) · [Index record](https://openalex.org/W4412610740)
+
+Bidirectional GPU matching addresses long path searches at scale. Hardware speed does not establish planner comprehension. Our evaluation covers small instances only.
+
+### [Scalable Auction Algorithms for Bipartite Maximum Matching Problems](https://doi.org/10.4230/lipics.approx/random.2023.28)
+Quanquan C. Liu, Yiduo Ke, Samir Khuller (2023) · [Index record](https://openalex.org/W4384808009)
+
+Auction algorithms address parallel matching. Compare solution cardinality separately from running time. Approximate fills alone would not prove unavoidable shortage.
+
+## Implementation comparison
+
+Product pages are undated unless stated, accessed or screened via indexed descriptions on the review date. A gap means the cited evidence does not establish a capability. It does not mean the product lacks it.
+
+|Source|Documented scope|Gap and proposed check|Remaining limitation|
+|---|---|---|---|
+|[OASES](https://www.oases.aero/aviation-materials-management/)|Materials availability|Show a deficient set for the sample|No ERP sync|
+|[SAP](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/0b55697274b740fabef298b0216bd3ad.html)|Alternative confirmation|Enumerate each successful single-unit repair|No sourcing policies|
+|[Odoo](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.html)|Reservation timing|Compare with maximum simultaneous fill|No reservation lifecycle|
+|[dunkelstern](https://github.com/dunkelstern/inventory)|Visual parts inventory|Test constrained job allocation|No physical bin tracking|
+|[NetworkX](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.bipartite.matching.hopcroft_karp_matching.html)|Maximum bipartite matching|Present shortage group plus repair simulations|Same mathematical objective|
+|[EP1340175A1](https://patents.google.com/patent/EP1340175A1/en)|Order fulfillment patent publication|Compare shortage explanation scope|No patent claim analysis|
+
+## Post-build finding
+
+The sample covers three jobs versus two by first fit. Door and Panel compete for a single C and adding C or D restores full coverage. The 135 exhaustive comparisons check cardinality, not novelty. Hall deficiency and augmenting paths are established methods. The useful contribution is the combined proof and repair report.
+Rating: incrementally improved relative to the broader field, meaningfully improved only over the narrow baseline. No exact workflow match established within this screen. Insufficient evidence for a stronger novelty claim or legal clearance. The original selection threshold is therefore not independently confirmed.
+Additional web searches: site:github.com maximum matching Hall violator deficiency certificate, site:patents.google.com conversation contradiction detection statements, site:devpost.com contradictions project meeting decisions conflict detection. The original search log below includes unverified discovery links, not accepted publications.
+## Original screening record (historical, superseded by the findings above)
 # Screening · 18 Dec 2026
 Problem pool: substitute part shortages, disputed handovers, QA fixture reduction, flaky tests, build cycles, API retries, duplicate invoices, vendor deduplication, calibration conflicts, rotable forecasts, approval deadlocks, schema drift, late events, owner extraction, complaint redaction, warehouse picks, permit queues, library holds, retention conflicts, contract exceptions.
 Avoid overlap with existing QA/rules/routing projects, generic queues and forecasting without data. Shortlist scored in brief order. Company ratings /10 in priority order weighted 30/25/20/15/10 then doubled. Estimates based on role mix, not hiring data.
@@ -119,3 +205,4 @@ December 2021–December 2026 target plus foundations. Screen for allocation, ex
 - What's under the hood: Investigating Automatic Metrics on Meeting Summarization — <https://arxiv.org/abs/2404.11124>
 - RMAG-2026-07-0034_RS_Mag-Revised — <https://arxiv.org/pdf/2609.08020#page=8>
 - A Training-Free Mixture-of-Agents Framework for Multi-Document Summarization using LLMs and Knowledge Graphs — <https://arxiv.org/pdf/2606.03867#page=25>
+

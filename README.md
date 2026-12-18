@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python -m unittest
 python -m uvicorn main:app --port 8211
 ```
-Open http://127.0.0.1:8211/ or /docs for Swagger. Tests insert synthetic reports. Dockerfile exposes 7860. Pass environment settings at runtime and use a reachable database host. Container build unverified. No public deployment yet.
+Open http://127.0.0.1:8211/ or /docs for Swagger. Tests insert synthetic reports. Dockerfile exposes 7860. The free demo container starts its own temporary MySQL instance. Reports disappear on restart. [Live demo](https://partwitness.onrender.com/) · [API](https://partwitness.onrender.com/docs). Verified form, JSON creation and MySQL retrieval on 18 December 2026.
 
 ## Architecture
 ```
@@ -30,3 +30,4 @@ Five unittest methods passed including real MySQL round-trip, form submission, i
 
 ## Differentiation after testing
 Compared with first fit, the sample demonstrates reassignment plus a countable shortage proof and tested repair choices. No multi-part kits, costs or priorities. Meaningful improvement over the tested baseline only. See [research notes](Research.md) and [interview guide](Interview.md).
+
