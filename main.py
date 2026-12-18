@@ -89,7 +89,7 @@ dt{{font-weight:600}}dd{{margin:0 0 12px}}dl dl{{border-left:2px solid #99bcb0;p
 <h1>{core.title}</h1><p>{core.hint}</p>
 <main><form method=post onsubmit="this.querySelector('button').textContent='Checking…'">
 <label><b>Working data</b><textarea name=data rows=9 maxlength=2000 required>{escape(data)}</textarea></label>{toggle}
-<button>Run analysis →</button><a href="/">Restore example</a><p><small>Reports are stored. Use fictional records only.</small></p></form>
+<button>Run analysis →</button><a href="/">Restore example</a><p><small>Use fictional records only. Demo reports reset on restart. Hosted AI sends notes to Groq.</small></p></form>
 <section><b>Analysis</b>{result or '<p>Run the example or edit the data to see your report.</p>'}</section></main></html>""")
 
 
@@ -102,3 +102,4 @@ def submit(data:str=Form(...,max_length=2000),ai:bool=Form(False)):
         response = page(data,f'<p role=alert>{escape(exc.detail)}</p>',ai)
         response.status_code = exc.status_code
         return response
+
